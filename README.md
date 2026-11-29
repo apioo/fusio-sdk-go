@@ -340,17 +340,23 @@ response, err := client.Backend().Identity().getForm("class")
 // Updates an existing identity.
 response, err := client.Backend().Identity().update("identity_id", Backend_IdentityUpdate{})
 
-// Returns a specific log.
-response, err := client.Backend().Log().get("log_id")
-
-// Returns a paginated list of logs.
-response, err := client.Backend().Log().getAll(1, 1, "search", "from", "to", 1, 1, 1, "ip", "userAgent", "method", "path", "header", "body")
+// Returns a specific error.
+response, err := client.Backend().Log().Error().get("error_id")
 
 // Returns a paginated list of log errors.
-response, err := client.Backend().Log().getAllErrors(1, 1, "search")
+response, err := client.Backend().Log().Error().getAll(1, 1, "search")
 
-// Returns a specific error.
-response, err := client.Backend().Log().getError("error_id")
+// Returns a specific log message.
+response, err := client.Backend().Log().Message().get("message_id")
+
+// Returns a paginated list of log messages.
+response, err := client.Backend().Log().Message().getAll(1, 1, "search")
+
+// Returns a specific request log.
+response, err := client.Backend().Log().Request().get("request_id")
+
+// Returns a paginated list of request logs.
+response, err := client.Backend().Log().Request().getAll(1, 1, "search", "from", "to", 1, 1, 1, "ip", "userAgent", "method", "path", "header", "body")
 
 // Returns a specific marketplace action.
 response, err := client.Backend().Marketplace().Action().get("user", "name")
